@@ -61,7 +61,7 @@ The `-v` flag deletes the volumes (storage that Docker keeps between runs). Post
 
 ## Ports and passwords
 
-These passwords work only on your laptop. Never use them on a real server: the deploy in `deploy/README.md` makes new ones.
+These passwords work only on your laptop. Never use them on a real server: make new ones, as `deploy/AWS-OPTIONAL.md` shows.
 
 | Service | Address from your laptop | User and password |
 |---|---|---|

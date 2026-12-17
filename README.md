@@ -41,7 +41,7 @@ Every command in the kit's READMEs is written for **Git Bash**. [`setup/windows.
 | 6 | P3 Match Centre | A live cricket scoreboard in React | `tools/cricket-replay/`, `starters/p03-matchcentre/` |
 | 7 | P4 RailSeat web | The React front end for your RailSeat API | `cloudlab/`, `data/railseat/`, `starters/p04-railseat-web/` |
 | 8 | CP1 Capstone 1 | Your own product: plan and core | `capstone/` |
-| 9 | CP2 Capstone 2 | Your product live on the internet over HTTPS, then torn down | `deploy/` |
+| 9 | CP2 Capstone 2 | Your product live on the internet over HTTPS, free, then taken down | `deploy/` |
 
 ## What is in the kit
 
@@ -60,7 +60,7 @@ Every command in the kit's READMEs is written for **Git Bash**. [`setup/windows.
 | `tools/cricket-replay/` | `replay.py`: replays a real IPL match ball by ball as a live feed on port 8765 | P3 Match Centre |
 | `starters/` | The Guided starters: a starting point for each project, for students on the Guided level | P1 to P4 |
 | `capstone/` | How the capstone works, the plan template and three product briefs | CP1 and CP2 |
-| `deploy/` | Going live in the capstone: a budget alarm first, a small cloud server, a free DuckDNS name, Caddy for HTTPS, the cost record and the teardown checklist | CP2 |
+| `deploy/` | Going live in the capstone, free and with no payment card: the production Compose file, a Cloudflare quick tunnel for HTTPS, the cost estimate and the teardown. `AWS-OPTIONAL.md` is an optional extra | CP2 |
 
 ## Running the kit's Python scripts
 
