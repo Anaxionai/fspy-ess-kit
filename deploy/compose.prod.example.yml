@@ -1,44 +1,38 @@
-# Changes for the live server only (FSPY-ESS kit, deploy/README.md, Part 4).
+# The production settings for your capstone (FSPY-ESS kit, deploy/README.md, Part 1).
 # Copy it next to your compose.yml:
 #     cp ~/fspy-ess-kit/deploy/compose.prod.example.yml capstone/compose.prod.yml
 #
 # It is an override: Compose reads compose.yml first, then this file on top of it.
-# On the server, in capstone/, always name both files:
+# In capstone/, always name both files:
 #     docker compose -f compose.yml -f compose.prod.yml up -d --build
 #     docker compose -f compose.yml -f compose.prod.yml ps
-# On your laptop, plain `docker compose up` reads only compose.yml, so local work
-# does not change.
+# Plain `docker compose up` reads only compose.yml, so your daily work does not change.
 #
-# The server's capstone/.env (never committed) holds two lines:
-#     POSTGRES_PASSWORD=<a new password: letters and digits only>
-#     SITE_DOMAIN=<name>.duckdns.org
+# capstone/.env (never committed) still holds your secrets:
+#     POSTGRES_PASSWORD=<letters and digits only>
 #
 # Service names (db, api, web) must match your compose.yml.
+# This file is for your laptop and a free Cloudflare quick tunnel. The optional AWS server
+# uses compose.aws.example.yml instead (see AWS-OPTIONAL.md).
 
 services:
   db:
-    # Start again by itself after a crash or a reboot of the server.
+    # Start again by itself after a crash.
     restart: unless-stopped
+    # !reset empties the ports list. Nobody outside the Compose network reaches the database.
+    ports: !reset []
 
   api:
     restart: unless-stopped
-    # !reset empties the ports list from compose.yml, so port 8000 is not published.
-    # Only Caddy (in web) is reachable from the internet; it reaches the API as api:8000.
+    # Port 8000 is not published. Only Caddy (in web) reaches the API, as api:8000.
     ports: !reset []
 
   web:
     restart: unless-stopped
     environment:
-      # The address Caddy serves. A real name turns on automatic HTTPS.
-      SITE_ADDRESS: ${SITE_DOMAIN:?set SITE_DOMAIN in .env}
-    # !override replaces the laptop's 8080:80 with the two web ports.
+      # Plain HTTP inside your laptop. Cloudflare gives the public address its HTTPS.
+      SITE_ADDRESS: ":80"
+    # !override replaces the ports in compose.yml. 127.0.0.1 means: only this laptop can
+    # open port 8080. The tunnel program runs on this laptop, so it can too.
     ports: !override
-      - "80:80"
-      - "443:443"
-    volumes:
-      # Caddy keeps its certificate here. Never delete this volume to "retry":
-      # Let's Encrypt gives one name only 5 certificates every 7 days.
-      - caddy-data:/data
-
-volumes:
-  caddy-data:
+      - "127.0.0.1:8080:80"
